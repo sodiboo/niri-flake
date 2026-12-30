@@ -122,7 +122,7 @@ let
 
   anchor = lib.flip lib.pipe [
     (lib.replaceStrings (lib.upperChars ++ [ " " ]) (lib.lowerChars ++ [ "-" ]))
-    (lib.splitString "")
+    lib.stringToCharacters
     (lib.filter (test "[a-z0-9-]"))
     lib.concatStrings
   ];

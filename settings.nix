@@ -94,7 +94,7 @@
 
       libinput-anchor-for-header = lib.flip lib.pipe [
         (lib.replaceStrings (lib.upperChars ++ [ " " ]) (lib.lowerChars ++ [ "-" ]))
-        (lib.splitString "")
+        lib.stringToCharacters
         (lib.filter (str: lib.strings.match "[a-z0-9-]" str != null))
         lib.concatStrings
       ];
